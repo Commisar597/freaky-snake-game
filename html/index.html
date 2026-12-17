@@ -45,6 +45,13 @@
         <div class="screen">
           <div id="fruitsId"></div>
         </div>
+        <!--On-screen arrows, shown only on touch devices-->
+        <div class="dpad">
+          <button class="dpad-btn up" data-dir="up" aria-label="Up">▲</button>
+          <button class="dpad-btn left" data-dir="left" aria-label="Left">◀</button>
+          <button class="dpad-btn right" data-dir="right" aria-label="Right">▶</button>
+          <button class="dpad-btn down" data-dir="down" aria-label="Down">▼</button>
+        </div>
       </main>
       <aside class="small">
         <h2>Highest points:</h2>
@@ -59,7 +66,7 @@
       <p>
         The game starts by left-clicking on the „Play” button.
         There will be a grid of cells with a snake in it, this snake is moving on its own, and you can only orient its
-        movement using WASD on your keyboard.
+        movement using WASD (or the arrow keys) on your keyboard, or the on-screen arrows on a touch screen.
         A red object representing a fruit will appear randomly on this grid, when collided with your overall score will
         go
         up by 1, and your snake will grow by 1.

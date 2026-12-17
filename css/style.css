@@ -128,6 +128,52 @@ p {
   margin: 3.5px;
 }
 
+/* On-screen D-pad: hidden by default, shown on touch devices */
+.dpad {
+  display: none;
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(3, 64px);
+  gap: 6px;
+  justify-content: center;
+  padding: 12px 0;
+  border-top: 2px solid var(--bg-block-border-color);
+}
+
+.dpad-btn {
+  font-size: 26px;
+  border: 2px solid var(--text-highlighted-color);
+  border-radius: 12px;
+  background-color: var(--text-highlighted2-color);
+  color: #fff;
+  /* no zoom / scroll / text selection while pressing */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dpad-btn:active {
+  background-color: var(--text-highlighted-color);
+  transform: scale(0.94);
+}
+
+.dpad .up { grid-area: up; }
+.dpad .down { grid-area: down; }
+.dpad .left { grid-area: left; }
+.dpad .right { grid-area: right; }
+
+/* any touch screen: phones, tablets, touch laptops */
+@media (any-pointer: coarse) {
+  .dpad {
+    display: grid;
+  }
+}
+
 .description {
   margin: 30px;
   padding: 10px;

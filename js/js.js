@@ -218,6 +218,25 @@ window.addEventListener("beforeunload", function () {
 // =====================
 
 var direction = "up";
+let cells = []; // grid cells (filled in CreateGrid)
+
+// Queue of requested turns. Each tick takes at most one turn from it,
+// so two fast presses can no longer turn the snake back into itself.
+let directionQueue = [];
+const opposite = { up: "down", down: "up", left: "right", right: "left" };
+
+function queueDirection(newDirection) {
+  if (cells.length === 0) return;
+  // Compare with the last queued turn (or the current direction)
+  const last = directionQueue.length > 0
+    ? directionQueue[directionQueue.length - 1]
+    : direction;
+  if (newDirection === last || newDirection === opposite[last]) return;
+  if (directionQueue.length < 2) {
+    directionQueue.push(newDirection);
+  }
+}
+
 let speed = 150;
 let score = 0; //counter
 let timeInterval; //controls the clock display
@@ -241,6 +260,7 @@ function CreateGrid() {
     player_positions = [120, 136];
     direction = "up";
   }
+  directionQueue = [];
 
   // Game tick event (movement speed)
   movementTick = setInterval(() => {
@@ -303,6 +323,9 @@ function createBorder() {
 
 // Move snake on every tick
 timerEvents.addEventListener("tick", () => {
+  if (directionQueue.length > 0) {
+    direction = directionQueue.shift(); // apply one turn per tick
+  }
   movePlayer(direction);
 })
 
@@ -448,20 +471,29 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
   }
 
-  if (cells.length === 0) return;
+  const keyMap = {
+    KeyW: "up", ArrowUp: "up",
+    KeyS: "down", ArrowDown: "down",
+    KeyA: "left", ArrowLeft: "left",
+    KeyD: "right", ArrowRight: "right",
+  };
+  if (keyMap[event.code] && !event.repeat) {
+    queueDirection(keyMap[event.code]);
+  }
+});
 
-  if ((event.code === "W" || event.keyCode === 87 || event.code === "ArrowUp") && direction !== "down") {
-    direction = "up";
-  }
-  if ((event.code === "S" || event.keyCode === 83 || event.code === "ArrowDown") && direction !== "up") {
-    direction = "down";
-  }
-  if ((event.code === "A" || event.keyCode === 65 || event.code === "ArrowLeft") && direction !== "right") {
-    direction = "left";
-  }
-  if ((event.code === "D" || event.keyCode === 68 || event.code === "ArrowRight") && direction !== "left") {
-    direction = "right";
-  }
+// =====================
+// Touch controls (on-screen D-pad)
+// =====================
+
+document.querySelectorAll(".dpad-btn").forEach((btn) => {
+  // pointerdown reacts instantly (click waits for finger release)
+  btn.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    queueDirection(btn.dataset.dir);
+  });
+  // stop long-press menu on phones
+  btn.addEventListener("contextmenu", (event) => event.preventDefault());
 });
 
 // =====================
